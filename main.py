@@ -24,6 +24,14 @@ def validate(line):
         raise ValueError("line must be a single line")
     if len(line) > MAX_CHARS:
         raise ValueError(f"line is {len(line)} chars, limit is {MAX_CHARS}")
+    if "  " in line or "\t" in line:
+        raise ValueError("line must not contain double spaces or tabs")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        raise ValueError("line must not contain control characters")
+    if not line.isascii():
+        raise ValueError("line must be plain ASCII so it renders everywhere")
+    if not line.endswith((".", "!", "?")):
+        raise ValueError("line must end with sentence punctuation")
 
 
 def output_path():
